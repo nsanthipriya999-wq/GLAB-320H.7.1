@@ -25,10 +25,15 @@ export default function App() {
   }
     
   };
+// grabs a random movie on each page refresh, rather than always starting with "Clueless."
+const moovies=["inception","bahubali","titanic","toystory","Avatar"]
+                     
 
   // This will run on the first render but not on subsquent renders
   useEffect(() => {
-    getMovie("Clueless");
+    const randomMovie= moovies[Math.floor(Math.random()*moovies.length)];
+    
+    getMovie(randomMovie);
   }, []);
 
   return (
